@@ -45,7 +45,7 @@ export default function PrivacyPage() {
               </p>
               <p>
                 Please do not send sensitive health information through regular
-                email, text message, or the preview form.
+                email or text message.
               </p>
             </section>
             <section>

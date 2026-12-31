@@ -76,18 +76,11 @@ export const GOOGLE_RANKING_CHECKLIST: RankingItem[] = [
       "Use the same answers as /faq for office location, hours, in-person vs virtual, referral, and how to book.",
   },
   {
-    id: "owner-review-ask",
-    audience: "owner",
-    title: "Ask for a Google review at every happy visit",
-    detail:
-      "A spoken or printed request is enough. Do not offer discounts, gifts, or other incentives for reviews.",
-  },
-  {
     id: "owner-review-reply",
     audience: "owner",
     title: "Reply to Google reviews",
     detail:
-      "Thank people who write reviews. Keep replies factual. Do not include private health details.",
+      "Thank people who write reviews. Keep replies factual. Do not include private health details. Do not ask clients for reviews.",
   },
   {
     id: "owner-confirm-street",
@@ -106,9 +99,9 @@ export const GOOGLE_RANKING_CHECKLIST: RankingItem[] = [
   {
     id: "weekly-reviews",
     audience: "weekly",
-    title: "Ask for a Google review after happy visits",
+    title: "Reply to any new Google reviews",
     detail:
-      "Keep asking at completed visits. Reply to any new reviews the same week. This item does not finish.",
+      "If a client posts a review on their own, reply the same week with a short factual thank-you. Do not ask for reviews. This item does not finish.",
   },
 ];
 
