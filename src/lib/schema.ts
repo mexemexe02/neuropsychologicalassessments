@@ -133,16 +133,39 @@ export function cliniciansJsonLd() {
 
 /** FAQPage JSON-LD. Must match the visible questions and answers on /faq. */
 export function faqPageJsonLd() {
+  return faqItemsJsonLd(rankingFaqs);
+}
+
+/** FAQPage JSON-LD for any visible Q&A list. */
+export function faqItemsJsonLd(
+  faqs: readonly { question: string; answer: string }[],
+) {
   return {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: rankingFaqs.map((faq) => ({
+    mainEntity: faqs.map((faq) => ({
       "@type": "Question",
       name: faq.question,
       acceptedAnswer: {
         "@type": "Answer",
         text: faq.answer,
       },
+    })),
+  };
+}
+
+/** BreadcrumbList JSON-LD. Paths are site-relative and become absolute URLs. */
+export function breadcrumbJsonLd(
+  items: readonly { name: string; path: string }[],
+) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: item.name,
+      item: `${site.domain}${item.path === "/" ? "/" : `${item.path}/`}`,
     })),
   };
 }

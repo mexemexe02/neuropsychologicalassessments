@@ -654,3 +654,26 @@ npx tsc --noEmit
 npm run build
 npx playwright test
 ```
+
+## 2026-12-31 — Draft private-assessment pages (client approval)
+
+### Request
+Add draft pages for children's learning assessment, adult ADHD assessment, and
+memory concerns, plus a booking section on /assessments. Use only existing site
+facts. Placeholders for fees, timeline, and booking steps.
+
+### Decisions
+- Pages live under /assessments and are linked from Education, nav, and footer.
+- No invented fees, wait times, credentials, or clinical claims.
+- Client 2026-12-31: no price or price-range placeholder. Fee is quoted after
+  the free initial call. Typical testing is 10–15 tests and 8–12 hours in person.
+- Assessment steps already on the site are reused. Timeline stays a placeholder.
+- Do not merge until the clinicians approve the drafts.
+
+### Verify
+```bash
+npm run lint
+npx tsc --noEmit
+npm run build
+npx playwright test
+```

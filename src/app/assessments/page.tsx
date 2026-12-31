@@ -18,6 +18,13 @@ import {
   medicoLegalAssessment,
   tbiAssessment,
 } from "@/lib/content-sebastian-july18";
+import {
+  privateAssessmentAreaNote,
+  privateAssessmentFeeNote,
+  privateAssessmentPages,
+  privateAssessmentPlaceholders,
+} from "@/lib/private-assessments";
+import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Neuropsychological Assessments",
@@ -99,6 +106,23 @@ export default function AssessmentsPage() {
                 Medico-Legal assessments <ArrowUpRight />
               </Link>
             </Reveal>
+            {privateAssessmentPages.map((page, index) => (
+              <Reveal
+                key={page.id}
+                className="reason-card"
+                delay={(index % 3) * 70}
+              >
+                <h3>{page.title}</h3>
+                <p>{page.lead}</p>
+                <Link
+                  href={page.path}
+                  className="text-link"
+                  style={{ marginTop: "1rem" }}
+                >
+                  {page.navLabel} <ArrowUpRight />
+                </Link>
+              </Reveal>
+            ))}
           </div>
         </div>
       </section>
@@ -360,6 +384,33 @@ export default function AssessmentsPage() {
             <p className="intro-copy" style={{ paddingTop: "1.25rem" }}>
               Recommendations are individualized rather than selected from a
               standard package.
+            </p>
+          </Reveal>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="shell intro-copy intro-copy--narrow">
+          <Reveal>
+            <h2>Booking a private assessment</h2>
+            <p>
+              You can contact the practice directly. A physician&apos;s referral
+              may not always be required to contact the practice. However, a
+              referral may be requested in certain circumstances or by an
+              insurance provider, school, employer, or other third party.
+            </p>
+            <p>{privateAssessmentAreaNote}</p>
+            <p>
+              The assessment process is listed above, from the initial
+              consultation through feedback and a written report when that is
+              included in the service.
+            </p>
+            <p className="placeholder-note">{privateAssessmentPlaceholders.timeline}</p>
+            <p>{privateAssessmentFeeNote}</p>
+            <p className="ranking-links ranking-links--after">
+              <a href={site.phoneHref}>Call or text {site.phone}</a>
+              <a href={`mailto:${site.email}`}>Email {site.email}</a>
+              <Link href="/contact">Book a Free 15-Minute Consultation</Link>
             </p>
           </Reveal>
         </div>

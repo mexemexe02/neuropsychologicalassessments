@@ -55,6 +55,9 @@ export function SiteFooter() {
             <Link href="/contact">{t.bookConsultationShort}</Link>
             <Link href="/neuropsychology-in-tiny">Neuropsychology in Tiny</Link>
             <Link href="/faq">Common questions</Link>
+            <Link href="/assessments/child-learning">Children&apos;s learning</Link>
+            <Link href="/assessments/adult-adhd">Adult ADHD</Link>
+            <Link href="/assessments/memory-concerns">Memory concerns</Link>
             <p className="site-footer__privacy-note">{t.privacyNote}</p>
           </div>
         </div>

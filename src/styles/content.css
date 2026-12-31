@@ -17,6 +17,23 @@
   max-width: 45rem;
 }
 
+/* Visible stand-in until clinicians supply a typical assessment timeline. */
+.placeholder-note {
+  color: var(--ink-soft);
+}
+
+/* Existing assessment steps, stacked so the long site wording stays readable. */
+.private-assessment-steps {
+  display: grid;
+  gap: 0.85rem;
+  margin: 1.25rem 0;
+  padding-left: 1.2rem;
+}
+
+.private-assessment-steps li {
+  color: var(--ink-soft);
+}
+
 /* Secondary tabs under Assessments (Overview / TBI / Medico-Legal). */
 .topic-nav {
   border-bottom: 1px solid var(--line);
