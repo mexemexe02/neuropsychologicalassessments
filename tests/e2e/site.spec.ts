@@ -122,6 +122,21 @@ test("draft private-assessment pages expose FAQ and breadcrumb schema", async ({
   expect(html).not.toMatch(/testimonial/i);
 });
 
+test("privacy page is a finished notice without a draft label", async ({
+  page,
+}) => {
+  await page.goto("/privacy");
+  await expect(page.getByText(/Draft — practice review/i)).toHaveCount(0);
+  await expect(
+    page.getByText("Effective January 1, 2027", { exact: true }),
+  ).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Who is responsible" })).toBeVisible();
+  await expect(page.getByText(/health information custodians/i)).toBeVisible();
+  await expect(page.getByText("416-326-3333")).toBeVisible();
+  await expect(page.getByText("10 years after the last professional contact")).toBeVisible();
+  await expect(page.getByText(/do not send sensitive/i)).toBeVisible();
+});
+
 test("unknown routes use the branded not-found experience", async ({ page }) => {
   await page.goto("/this-page-does-not-exist");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
