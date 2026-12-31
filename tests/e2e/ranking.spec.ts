@@ -196,6 +196,9 @@ test.describe("ranking eligibility", () => {
     const xml = await sitemap.text();
     expect(xml).toContain("/faq/");
     expect(xml).toContain("/neuropsychology-in-tiny/");
+    expect(xml).toContain("/assessments/child-learning/");
+    expect(xml).toContain("/assessments/adult-adhd/");
+    expect(xml).toContain("/assessments/memory-concerns/");
     expect(xml).not.toContain("/owner/google-ranking");
     // lastmod must be a real git date, not "now" — Google ignores fake ones.
     // A git date is stable between two requests; `new Date()` is not.

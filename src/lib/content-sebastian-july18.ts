@@ -19,6 +19,21 @@ export const assessmentTopicLinks = [
     label: "Medico-Legal Assessments",
     href: "/assessments/medico-legal",
   },
+  {
+    id: "child-learning",
+    label: "Children's learning",
+    href: "/assessments/child-learning",
+  },
+  {
+    id: "adult-adhd",
+    label: "Adult ADHD",
+    href: "/assessments/adult-adhd",
+  },
+  {
+    id: "memory-concerns",
+    label: "Memory concerns",
+    href: "/assessments/memory-concerns",
+  },
 ] as const;
 
 export const tbiAssessment = {
@@ -334,20 +349,20 @@ export const educationFocusTopics = [
   {
     title: "ADHD and Executive Functioning",
     text: "ADHD is associated with differences in attention regulation, impulse control, organization, and executive functioning. Executive functions support planning, initiation, flexible thinking, and goal-directed behaviour across school, work, and daily life.",
-    href: undefined,
-    linkLabel: undefined,
+    href: "/assessments/adult-adhd" as string | undefined,
+    linkLabel: "Adult ADHD assessment" as string | undefined,
   },
   {
     title: "Learning Disorders",
     text: "A specific learning disorder may affect reading, written expression, mathematics, or a combination of academic skills. Assessment examines achievement alongside cognitive processes and educational history.",
-    href: undefined,
-    linkLabel: undefined,
+    href: "/assessments/child-learning" as string | undefined,
+    linkLabel: "Children's learning assessment" as string | undefined,
   },
   {
     title: "Memory and Cognitive Changes",
     text: "Memory concerns can arise for many reasons. Neuropsychological assessment can help identify patterns of strength and difficulty and whether further medical investigation or support may be appropriate.",
-    href: undefined,
-    linkLabel: undefined,
+    href: "/assessments/memory-concerns" as string | undefined,
+    linkLabel: "Memory concerns assessment" as string | undefined,
   },
   {
     title: "Trauma, Anxiety, and Cognitive Functioning",

@@ -3,6 +3,15 @@ import { expect, test } from "@playwright/test";
 const routes = [
   ["/", "Neuropsychological assessment and psychotherapy, centred on understanding."],
   ["/assessments", "Neuropsychological Assessments"],
+  [
+    "/assessments/child-learning",
+    "Children's learning and learning-disability assessment",
+  ],
+  ["/assessments/adult-adhd", "Adult ADHD assessment"],
+  [
+    "/assessments/memory-concerns",
+    "Memory concerns in adults and older adults",
+  ],
   ["/clinicians", "Experienced care. A collaborative approach."],
   ["/psychotherapy", "Change can begin with being understood."],
   ["/education", "Clear information supports informed decisions."],
@@ -85,6 +94,32 @@ test("footer has no website-preview label and links YouTube", async ({ page }) =
     "href",
     "https://www.youtube.com/@neuropsychologicalassessments",
   );
+});
+
+test("draft private-assessment pages expose FAQ and breadcrumb schema", async ({
+  page,
+}) => {
+  await page.goto("/assessments/child-learning");
+  await expect(
+    page.getByRole("heading", { name: "Booking a private assessment" }),
+  ).toBeVisible();
+  await expect(
+    page.getByText(
+      "The fee is quoted after the free initial call, because it depends on how many tests are needed.",
+    ),
+  ).toBeVisible();
+  await expect(page.getByText(/10–15 tests/)).toBeVisible();
+  await expect(page.getByText(/8–12 hours of in-person testing/)).toBeVisible();
+  await expect(page.getByText("[PLACEHOLDER: typical timeline for a private assessment]")).toBeVisible();
+  await expect(page.getByText(/fee range/i)).toHaveCount(0);
+  await expect(
+    page.getByText(/Midland, Penetanguishene, and Barrie/),
+  ).toBeVisible();
+
+  const html = await page.content();
+  expect(html).toContain('"@type":"FAQPage"');
+  expect(html).toContain('"@type":"BreadcrumbList"');
+  expect(html).not.toMatch(/testimonial/i);
 });
 
 test("privacy page is a finished notice without a draft label", async ({

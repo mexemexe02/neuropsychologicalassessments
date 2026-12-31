@@ -113,6 +113,21 @@ export const navItems: readonly NavItem[] = [
         label: "Medico-Legal Assessments",
         href: "/assessments/medico-legal",
       },
+      {
+        id: "assessments-child-learning",
+        label: "Children's learning",
+        href: "/assessments/child-learning",
+      },
+      {
+        id: "assessments-adult-adhd",
+        label: "Adult ADHD",
+        href: "/assessments/adult-adhd",
+      },
+      {
+        id: "assessments-memory",
+        label: "Memory concerns",
+        href: "/assessments/memory-concerns",
+      },
     ],
   },
   { id: "clinicians", label: "Clinicians", href: "/clinicians" },
