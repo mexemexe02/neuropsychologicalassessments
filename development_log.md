@@ -666,8 +666,20 @@ review the draft privacy page.
 ### Decisions
 - No form backend and no form-service account yet, so /contact now uses tap-to-call
   and mailto actions only.
-- Privacy page stays marked draft: PHIPA notice content is still incomplete.
+- Privacy page was left draft until the owner asked for a finished notice.
 - Review-ask items removed. Unprompted reviews may still be answered factually.
+
+## 2026-12-31 — Finished privacy notice
+
+### Request
+Replace the draft /privacy/ page with a complete notice for a small Ontario
+health practice. Effective date January 1, 2027.
+
+### Decisions
+- Custodians are Dr. Sylvie Sauriol and Sebastian Jose for their own clients.
+- Privacy contact is the practice phone, email, and address. No privacy officer named.
+- Retention periods follow CPBAO and CRPO published standards.
+- Safeguards stay generic: specific storage tools are not stated on the site.
 
 ### Verify
 ```bash
