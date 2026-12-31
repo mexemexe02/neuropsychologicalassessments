@@ -167,7 +167,7 @@ export default function CliniciansPage() {
               </div>
             </Reveal>
             <Reveal className="clinician__bio" delay={100}>
-              <h2>Sebastian Jose, MPsy, MTh, RPQ</h2>
+              <h2>Sebastian Jose, MPsy, MTh, RP (Qualifying)</h2>
               <p>
                 Sebastian Jose is a Registered Psychotherapist (Qualifying) who
                 provides psychotherapy for adults and contributes to

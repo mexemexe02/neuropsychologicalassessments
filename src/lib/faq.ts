@@ -18,7 +18,7 @@ export const rankingFaqs = [
   {
     question: "How do I book a consultation?",
     answer:
-      "Prospective clients may request a complimentary 15-minute consultation by phone, text, email, or the consultation form. The practice will confirm whether the requested service is available and appropriate.",
+      "Prospective clients may request a complimentary 15-minute consultation by phone, text, or email. The practice will confirm whether the requested service is available and appropriate.",
   },
   assessmentFaqs[0],
   assessmentFaqs[1],

@@ -107,6 +107,7 @@ test.describe("ranking eligibility", () => {
       aggregateRating?: unknown;
       openingHoursSpecification?: unknown;
       hasMap?: string;
+      sameAs?: string[];
     };
 
     expect(clinic?.name).toContain("Center for Neuropsychology");
@@ -119,6 +120,9 @@ test.describe("ranking eligibility", () => {
     expect(clinic?.aggregateRating).toBeUndefined();
     // Verified Maps listing (CID link) — must stay a maps.google.com URL.
     expect(clinic?.hasMap).toMatch(/^https:\/\/maps\.google\.com\/\?cid=\d+$/);
+    expect(clinic?.sameAs).toEqual([
+      "https://www.youtube.com/@neuropsychologicalassessments",
+    ]);
   });
 
   test("share previews use a PNG card and each page's own title", async ({
@@ -248,9 +252,10 @@ test.describe("ranking eligibility", () => {
       page.getByRole("heading", { name: /owner checklist/i }),
     ).toBeVisible();
     await expect(
-      page.getByRole("heading", {
-        name: "Ask for a Google review at every happy visit",
-      }),
+      page.getByRole("heading", { name: /Ask for a Google review/i }),
+    ).toHaveCount(0);
+    await expect(
+      page.getByRole("heading", { name: "Reply to Google reviews" }),
     ).toBeVisible();
     await expect(page.getByText(/Google Business Profile/i).first()).toBeVisible();
 

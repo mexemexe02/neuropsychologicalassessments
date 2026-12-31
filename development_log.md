@@ -654,3 +654,25 @@ npx tsc --noEmit
 npm run build
 npx playwright test
 ```
+
+## 2026-12-31 — Safe live fixes (contact, footer, credentials, reviews)
+
+### Request
+Replace the preview consultation form that never sent, remove “Website preview”
+from the footer, spell Sebastian’s title as RP (Qualifying), stop asking for
+Google reviews on the owner checklist, add the practice YouTube channel, and
+review the draft privacy page.
+
+### Decisions
+- No form backend and no form-service account yet, so /contact now uses tap-to-call
+  and mailto actions only.
+- Privacy page stays marked draft: PHIPA notice content is still incomplete.
+- Review-ask items removed. Unprompted reviews may still be answered factually.
+
+### Verify
+```bash
+npm run lint
+npx tsc --noEmit
+npm run build
+npx playwright test
+```

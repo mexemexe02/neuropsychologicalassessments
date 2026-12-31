@@ -52,34 +52,38 @@ test("mobile menu reveals all primary destinations", async ({ page }, testInfo) 
   await expect(page).toHaveURL(/\/clinicians\/?$/);
 });
 
-test("consultation request form completes its preview flow", async ({ page }) => {
+test("contact page offers call and email actions instead of a form", async ({
+  page,
+}) => {
   await page.goto("/contact");
 
-  const booking = page.getByRole("region", { name: "Free consultation request" });
+  const booking = page.getByRole("region", { name: "Call, text, or email." });
   // Matches --paper / .contact-booking background in the current design system.
   await expect(booking).toHaveCSS("background-color", "rgb(245, 245, 245)");
   await expect(page.locator(".page-hero")).not.toHaveClass(/page-hero--blue/);
 
-  await page
-    .getByRole("region", { name: "Free consultation request" })
-    .getByRole("button", { name: "Psychotherapy", exact: true })
-    .click();
-  await page.getByLabel("Your name").fill("Preview Client");
-  await page.getByLabel("Email address").fill("preview@example.com");
-  await page.getByLabel("Phone number").fill("705-555-0100");
-  await page.getByRole("button", { name: "Submit consultation request" }).click();
-
+  await expect(page.getByRole("form")).toHaveCount(0);
+  await expect(page.getByText("Request not sent yet")).toHaveCount(0);
   await expect(
-    page.getByRole("dialog", { name: /Consultation requests aren’t sent yet/i }),
-  ).toBeVisible();
-  await expect(page.getByRole("dialog")).toContainText(
-    "Your details were not sent or stored",
+    booking.getByRole("link", { name: /Call or text 705-321-8146/ }),
+  ).toHaveAttribute("href", "tel:+17053218146");
+  await expect(
+    booking.getByRole("link", { name: "Email the practice" }),
+  ).toHaveAttribute(
+    "href",
+    "mailto:drsauriolassociates@neuropsychologicalassessments.com",
   );
-  await page.getByRole("button", { name: "Continue browsing" }).click();
+  await expect(booking).toContainText("Monday to Saturday, 8:00 a.m. to 6:00 p.m.");
+  await expect(booking).toContainText("Free 15-minute consultation");
+});
 
-  await expect(page.getByRole("status")).toContainText("Request not sent yet");
-  await expect(page.getByRole("status")).toContainText(
-    "does not transmit or store your details",
+test("footer has no website-preview label and links YouTube", async ({ page }) => {
+  await page.goto("/");
+  const footer = page.locator("footer");
+  await expect(footer.getByText("Website preview")).toHaveCount(0);
+  await expect(footer.getByRole("link", { name: "YouTube" })).toHaveAttribute(
+    "href",
+    "https://www.youtube.com/@neuropsychologicalassessments",
   );
 });
 

@@ -40,7 +40,6 @@ const ui = {
       "A complimentary 15-minute consultation allows you to briefly explain what brings you here, ask practical questions, and learn about possible next steps.",
     privacyNote:
       "Please avoid including sensitive personal or health information in email or text messages.",
-    websitePreview: "Website preview",
     hoursLabel: "Hours",
     tagline: "Thoughtful care. Clear next steps.",
   },
@@ -67,7 +66,6 @@ const ui = {
       "Une consultation gratuite de 15 minutes vous permet d’expliquer brièvement ce qui vous amène, de poser des questions pratiques et de connaître les prochaines étapes possibles.",
     privacyNote:
       "Veuillez éviter d’inclure des renseignements personnels ou de santé sensibles dans les courriels ou les textos.",
-    websitePreview: "Aperçu du site",
     hoursLabel: "Heures",
     tagline: "Des soins réfléchis. Des prochaines étapes claires.",
   },
