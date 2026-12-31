@@ -22,7 +22,7 @@ def main() -> int:
     header = read("src/components/site-header.tsx")
     psych = read("src/app/psychotherapy/page.tsx")
     home = read("src/app/page.tsx")
-    form = read("src/components/consultation-form.tsx")
+    contact_actions = read("src/components/contact-actions.tsx")
     i18n = read("src/lib/i18n.tsx")
     content = read("src/lib/content.ts")
     footer = read("src/components/site-footer.tsx")
@@ -60,8 +60,8 @@ def main() -> int:
             "Psychotherapy and counselling for men with a history of sexual abuse" in content,
         ),
         ("Home mentions sexual abuse counselling", "sexual abuse" in home.lower()),
-        ("Form success honest", "Request not sent yet" in form),
-        ("Option A / preview booking notice", "aren't sent yet" in notices),
+        ("Contact page uses call/email actions", "Call or text" in contact_actions),
+        ("No leftover preview booking notice", "aren't sent yet" not in notices),
         ("Footer uses address fields", "addressLine1" in footer),
         ("Education page present", bool(education)),
         ("Resources page present", bool(resources)),
@@ -85,8 +85,8 @@ def main() -> int:
             "Only reputable" in resources or "aren't published" in notices,
         ),
         (
-            "Booking does not transmit (Option A preview)",
-            "Request not sent yet" in form,
+            "No live consultation form backend yet",
+            "consultation-form" not in contact,
         ),
         (
             "Portraits demo notice text still in demo-notices (may be stale)",

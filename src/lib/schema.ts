@@ -10,7 +10,7 @@ const WEBSITE_ID = `${site.domain}/#website`;
 /**
  * MedicalClinic JSON-LD.
  * Only facts that are visible on the site: NAP, hours, languages, services.
- * No geo, ratings, or social sameAs until those facts are proven.
+ * No geo or ratings. sameAs lists the verified YouTube channel only.
  */
 export function medicalClinicJsonLd() {
   return {
@@ -47,6 +47,7 @@ export function medicalClinicJsonLd() {
     // Verified 2026-09-02: the one Google Maps listing whose name, street,
     // postal code, phone and hours all match this site (CID link is stable).
     hasMap: "https://maps.google.com/?cid=7948801661534074125",
+    sameAs: [site.youtube],
     // Clinicians page: Dr. Sauriol offers services in English and French.
     availableLanguage: ["English", "French"],
     // Matches the two service pillars named on the home page.
@@ -113,7 +114,7 @@ export function cliniciansJsonLd() {
         "@type": "Person",
         "@id": `${url}#sebastian-jose`,
         name: "Sebastian Jose",
-        honorificSuffix: "MPsy, MTh, RPQ",
+        honorificSuffix: "MPsy, MTh, RP (Qualifying)",
         jobTitle: "Registered Psychotherapist (Qualifying)",
         description:
           "Registered Psychotherapist (Qualifying) providing collaborative, trauma-informed psychotherapy for adults.",

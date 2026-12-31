@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ConsultationForm } from "@/components/consultation-form";
+import { ContactActions } from "@/components/contact-actions";
 import { Mail, Phone } from "@/components/icons";
 import { PageHero } from "@/components/page-hero";
 import { Reveal } from "@/components/reveal";
@@ -9,7 +9,7 @@ import { site } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Book a Free Consultation",
   description:
-    "Request a complimentary 15-minute consultation. The practice will follow up by phone or email.",
+    "Call, text, or email to request a complimentary 15-minute consultation. Monday to Saturday, 8:00 a.m. to 6:00 p.m.",
   alternates: { canonical: "/contact" },
 };
 
@@ -19,7 +19,7 @@ export default function ContactPage() {
       <PageHero
         eyebrow="Book / contact"
         title={<>Begin with a brief conversation.</>}
-        intro="A complimentary 15-minute consultation gives you space to share what you are looking for, ask practical questions, and consider the most appropriate next step. After you submit a request, the practice follows up by phone or email."
+        intro="A complimentary 15-minute consultation gives you space to share what you are looking for, ask practical questions, and consider the most appropriate next step. Call, text, or email the practice to begin. There is no online request form."
       />
 
       <section className="section">
@@ -63,7 +63,7 @@ export default function ContactPage() {
             <RankingLinks />
           </Reveal>
           <Reveal delay={120}>
-            <ConsultationForm />
+            <ContactActions />
           </Reveal>
         </div>
       </section>
@@ -82,8 +82,8 @@ export default function ContactPage() {
             </p>
             <p>
               The consultation is not an assessment or therapy session, and
-              there is no obligation to proceed. Submitting a request does not
-              establish a clinician–client relationship.
+              there is no obligation to proceed. Contacting the practice does
+              not establish a clinician–client relationship.
             </p>
           </Reveal>
         </div>

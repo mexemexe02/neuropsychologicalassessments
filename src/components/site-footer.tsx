@@ -53,6 +53,9 @@ export function SiteFooter() {
               <Mail /> {site.email}
             </a>
             <Link href="/contact">{t.bookConsultationShort}</Link>
+            <a href={site.youtube} rel="noopener noreferrer">
+              YouTube
+            </a>
             <Link href="/neuropsychology-in-tiny">Neuropsychology in Tiny</Link>
             <Link href="/faq">Common questions</Link>
             <Link href="/assessments/child-learning">Children&apos;s learning</Link>
@@ -67,7 +70,6 @@ export function SiteFooter() {
             © {new Date().getFullYear()} {site.shortName}
           </span>
           <Link href="/privacy">{t.privacy}</Link>
-          <span>{t.websitePreview}</span>
         </div>
       </div>
     </footer>

@@ -34,6 +34,8 @@ export const site = {
   phone: "705-321-8146",
   phoneHref: "tel:+17053218146",
   email: "drsauriolassociates@neuropsychologicalassessments.com",
+  // Practice YouTube channel — already used for the on-site video cards.
+  youtube: "https://www.youtube.com/@neuropsychologicalassessments",
   addressLine1: "34 County Rd 6 South",
   addressLine2: "Tiny, Ontario L0L 2J0",
   // Structured NAP for JSON-LD. Geo is omitted until the owner confirms

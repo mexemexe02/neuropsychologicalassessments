@@ -424,12 +424,12 @@ export const resourceFaqs = [
   {
     question: "What should I include in a consultation request?",
     answer:
-      "Provide your name, preferred contact information, the general service you are seeking, and a brief non-sensitive description of the concern. Avoid detailed personal health information in the initial web form or email.",
+      "Provide your name, preferred contact information, the general service you are seeking, and a brief non-sensitive description of the concern. Avoid detailed personal health information in email or text.",
   },
   {
-    question: "What happens after I submit a request?",
+    question: "What happens after I contact the practice?",
     answer:
-      "The practice will contact you to discuss the service, fit, availability, fees, and next steps. Submitting a request does not establish a clinician-client relationship.",
+      "The practice will follow up to discuss the service, fit, availability, fees, and next steps. Contacting the practice does not establish a clinician-client relationship.",
   },
   {
     question: "Can records be sent to another professional?",

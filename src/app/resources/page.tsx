@@ -207,8 +207,8 @@ export default function ResourcesPage() {
           </Reveal>
           <Reveal className="intro-copy intro-copy--light" delay={80}>
             <p>
-              This practice website and consultation request form are not
-              monitored as emergency services.
+              This practice website, phone line, and email are not monitored as
+              emergency services.
             </p>
             <p>
               If you are in immediate danger or require urgent medical or
